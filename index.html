@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eranga Janaka — 3D Animator &amp; VFX Artist</title>
+<meta name="description" content="Portfolio of Eranga Janaka, 3D Animator and VFX Artist based in Doha, Qatar. 3D animation, VFX, motion graphics and AI-generated content.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B0C0E;
+    --bg-soft:#15171A;
+    --line:#2A2D32;
+    --text:#EDEDED;
+    --muted:#9296A0;
+    --amber:#FF6A3D;
+    --cyan:#4FD1C5;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--amber);color:#0B0C0E;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 28px;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  .display{font-family:'Space Grotesk',sans-serif;}
+
+  /* scanline texture */
+  body::before{
+    content:"";
+    position:fixed;inset:0;
+    pointer-events:none;
+    background-image:repeating-linear-gradient(0deg, rgba(255,255,255,0.018) 0px, rgba(255,255,255,0.018) 1px, transparent 1px, transparent 3px);
+    z-index:9999;
+    mix-blend-mode:overlay;
+  }
+
+  header.nav{
+    position:fixed;top:0;left:0;right:0;
+    z-index:100;
+    background:rgba(11,12,14,0.85);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  header.nav .wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    height:64px;
+  }
+  .logo{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;font-size:16px;letter-spacing:0.02em;
+  }
+  .logo span{color:var(--amber);}
+  nav.links{display:flex;gap:28px;}
+  nav.links a{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;letter-spacing:0.06em;
+    color:var(--muted);
+    text-transform:uppercase;
+    transition:color .2s;
+  }
+  nav.links a:hover{color:var(--text);}
+
+  /* HERO */
+  .hero{
+    min-height:100vh;
+    display:flex;flex-direction:column;justify-content:center;
+    position:relative;
+    padding-top:64px;
+  }
+  .viewport-frame{
+    position:absolute;inset:24px;
+    border:1px solid var(--line);
+    pointer-events:none;
+  }
+  .viewport-frame::before,.viewport-frame::after,
+  .corner-tl,.corner-br{
+    content:"";position:absolute;width:18px;height:18px;
+    border-color:var(--amber);
+  }
+  .corner-tl{top:-1px;left:-1px;border-top:2px solid var(--amber);border-left:2px solid var(--amber);position:absolute;}
+  .corner-br{bottom:-1px;right:-1px;border-bottom:2px solid var(--amber);border-right:2px solid var(--amber);position:absolute;}
+
+  .timecode{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    color:var(--cyan);
+    letter-spacing:0.08em;
+    margin-bottom:18px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .timecode::before{
+    content:"";width:7px;height:7px;border-radius:50%;
+    background:var(--amber);
+    box-shadow:0 0 8px var(--amber);
+  }
+  .hero h1{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:clamp(44px,8vw,104px);
+    line-height:0.98;
+    letter-spacing:-0.02em;
+  }
+  .hero h1 .accent{color:var(--amber);}
+  .hero .role{
+    margin-top:18px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:clamp(13px,1.6vw,16px);
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    max-width:640px;
+  }
+  .hero-cta{
+    margin-top:42px;
+    display:flex;gap:16px;flex-wrap:wrap;
+  }
+  .btn{
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    letter-spacing:0.04em;
+    padding:14px 26px;
+    border:1px solid var(--line);
+    display:inline-flex;align-items:center;gap:10px;
+    transition:all .2s;
+  }
+  .btn.primary{
+    background:var(--amber);
+    color:#0B0C0E;
+    border-color:var(--amber);
+    font-weight:500;
+  }
+  .btn.primary:hover{background:#ff8158;}
+  .btn.ghost:hover{border-color:var(--text);}
+
+  .scroll-hint{
+    position:absolute;bottom:40px;left:28px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;color:var(--muted);
+    writing-mode:vertical-rl;
+    letter-spacing:0.1em;
+    display:flex;align-items:center;gap:10px;
+  }
+  .scroll-hint::after{
+    content:"";width:1px;height:50px;background:var(--line);
+  }
+
+  /* SECTION LABEL */
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;color:var(--cyan);
+    letter-spacing:0.12em;text-transform:uppercase;
+    display:flex;align-items:center;gap:12px;
+    margin-bottom:14px;
+  }
+  .eyebrow::before{content:"//";color:var(--amber);}
+  section{padding:110px 0;border-top:1px solid var(--line);}
+  .section-title{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;
+    font-size:clamp(28px,4vw,42px);
+    margin-bottom:46px;
+    max-width:700px;
+  }
+
+  /* ABOUT */
+  .about-grid{
+    display:grid;grid-template-columns:1.1fr 0.9fr;gap:60px;
+  }
+  .about-grid p{color:var(--muted);font-size:16px;max-width:520px;}
+  .about-grid p + p{margin-top:18px;}
+  .stat-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .stat{
+    background:var(--bg);
+    padding:26px 22px;
+  }
+  .stat .num{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:34px;font-weight:700;color:var(--amber);
+  }
+  .stat .label{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;color:var(--muted);
+    text-transform:uppercase;letter-spacing:0.06em;
+    margin-top:6px;
+  }
+
+  /* REEL / VIDEOS */
+  .reel-grid{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:24px;
+  }
+  .video-card{
+    border:1px solid var(--line);
+    background:var(--bg-soft);
+  }
+  .video-frame{
+    position:relative;
+    width:100%;
+    aspect-ratio:16/9;
+    background:#000;
+  }
+  .video-frame iframe{
+    width:100%;height:100%;border:0;display:block;
+  }
+  .video-meta{
+    padding:16px 18px;
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  .video-meta .vtitle{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:14px;font-weight:600;
+  }
+  .video-meta .vtag{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;color:var(--cyan);
+  }
+  .channel-cta{
+    margin-top:36px;
+    display:flex;align-items:center;justify-content:space-between;
+    flex-wrap:wrap;gap:18px;
+    padding:24px;
+    border:1px solid var(--line);
+  }
+  .channel-cta p{color:var(--muted);font-size:14px;max-width:420px;}
+
+  /* EXPERIENCE */
+  .timeline{border-top:1px solid var(--line);}
+  .tl-item{
+    display:grid;grid-template-columns:140px 1fr;gap:30px;
+    padding:28px 0;border-bottom:1px solid var(--line);
+  }
+  .tl-item .dates{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;color:var(--amber);
+    letter-spacing:0.04em;
+  }
+  .tl-item h3{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:19px;font-weight:600;
+  }
+  .tl-item .co{
+    color:var(--muted);font-size:13px;margin-top:2px;
+    font-family:'JetBrains Mono',monospace;
+  }
+  .tl-item p{margin-top:10px;color:var(--muted);font-size:14.5px;max-width:600px;}
+
+  /* SKILLS */
+  .skills-grid{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:1px;
+    background:var(--line);border:1px solid var(--line);
+  }
+  .skill-block{background:var(--bg);padding:26px;}
+  .skill-block h4{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;color:var(--cyan);
+    text-transform:uppercase;letter-spacing:0.08em;
+    margin-bottom:14px;
+  }
+  .skill-block .tags{display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;color:var(--text);
+    border:1px solid var(--line);
+    padding:6px 11px;
+  }
+
+  /* CONTACT */
+  footer{
+    padding:90px 0 50px;
+  }
+  .contact-title{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:clamp(34px,6vw,64px);
+    line-height:1.05;
+    max-width:700px;
+  }
+  .contact-title .accent{color:var(--amber);}
+  .contact-links{
+    margin-top:40px;
+    display:flex;gap:14px;flex-wrap:wrap;
+  }
+  .foot-bottom{
+    margin-top:80px;
+    display:flex;justify-content:space-between;
+    flex-wrap:wrap;gap:14px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;color:var(--muted);
+    border-top:1px solid var(--line);
+    padding-top:24px;
+  }
+
+  @media (max-width:760px){
+    .about-grid{grid-template-columns:1fr;}
+    .reel-grid{grid-template-columns:1fr;}
+    .skills-grid{grid-template-columns:1fr;}
+    .tl-item{grid-template-columns:1fr;gap:8px;}
+    nav.links{display:none;}
+    section{padding:70px 0;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <div class="logo">ERANGA<span>.</span>J</div>
+    <nav class="links">
+      <a href="#work">Reel</a>
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="viewport-frame">
+    <div class="corner-tl"></div>
+    <div class="corner-br"></div>
+  </div>
+  <div class="wrap">
+    <div class="timecode mono">REC 00:10:11:08 — DOHA, QATAR</div>
+    <h1 class="display">3D Animator<br>&amp; <span class="accent">VFX</span> Artist</h1>
+    <p class="role mono">10+ years building 3D animation, visual effects, motion graphics and broadcast visuals — now expanding into AI-generated video & image content.</p>
+    <div class="hero-cta">
+      <a class="btn primary" href="#work">Watch the reel</a>
+      <a class="btn ghost mono" href="#contact">Get in touch</a>
+    </div>
+  </div>
+  <div class="scroll-hint mono">SCROLL</div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="eyebrow">About</div>
+    <h2 class="section-title display">Detail-driven visual storytelling, from concept to final render.</h2>
+    <div class="about-grid">
+      <div>
+        <p>I'm a 3D Animator and VFX Artist based in Doha, Qatar, with over a decade of experience across broadcast television, architectural visualisation, and commercial production for jewellery, retail and education clients across the Middle East and South Asia.</p>
+        <p>I work across 3ds Max, V-Ray, After Effects, Premiere Pro and DaVinci Resolve — and I've recently brought AI video and image generation into my pipeline to move faster from concept to finished content without losing creative control.</p>
+      </div>
+      <div class="stat-grid">
+        <div class="stat">
+          <div class="num display">10+</div>
+          <div class="label mono">Years experience</div>
+        </div>
+        <div class="stat">
+          <div class="num display">5</div>
+          <div class="label mono">Studios &amp; broadcasters</div>
+        </div>
+        <div class="stat">
+          <div class="num display">20+</div>
+          <div class="label mono">Commercial projects</div>
+        </div>
+        <div class="stat">
+          <div class="num display">A1</div>
+          <div class="label mono">German, in progress</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="eyebrow">Showreel</div>
+    <h2 class="section-title display">Selected work</h2>
+
+    <!--
+      HOW TO ADD YOUR VIDEOS:
+      Replace VIDEO_ID_1, VIDEO_ID_2, etc. below with your real YouTube video IDs.
+      The video ID is the part after "v=" in a YouTube URL, e.g.
+      https://www.youtube.com/watch?v=dQw4w9WgXcQ  ->  ID is "dQw4w9WgXcQ"
+      You can add or remove <div class="video-card">...</div> blocks freely.
+    -->
+    <div class="reel-grid">
+      <div class="video-card">
+        <div class="video-frame">
+          <iframe src="https://www.youtube.com/embed/VIDEO_ID_1" title="Featured project 1" loading="lazy" allowfullscreen></iframe>
+        </div>
+        <div class="video-meta">
+          <span class="vtitle">Project title</span>
+          <span class="vtag mono">3D / VFX</span>
+        </div>
+      </div>
+      <div class="video-card">
+        <div class="video-frame">
+          <iframe src="https://www.youtube.com/embed/VIDEO_ID_2" title="Featured project 2" loading="lazy" allowfullscreen></iframe>
+        </div>
+        <div class="video-meta">
+          <span class="vtitle">Project title</span>
+          <span class="vtag mono">Motion Graphics</span>
+        </div>
+      </div>
+      <div class="video-card">
+        <div class="video-frame">
+          <iframe src="https://www.youtube.com/embed/VIDEO_ID_3" title="Featured project 3" loading="lazy" allowfullscreen></iframe>
+        </div>
+        <div class="video-meta">
+          <span class="vtitle">Project title</span>
+          <span class="vtag mono">Broadcast</span>
+        </div>
+      </div>
+      <div class="video-card">
+        <div class="video-frame">
+          <iframe src="https://www.youtube.com/embed/VIDEO_ID_4" title="Featured project 4" loading="lazy" allowfullscreen></iframe>
+        </div>
+        <div class="video-meta">
+          <span class="vtitle">Project title</span>
+          <span class="vtag mono">AI Generated</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="channel-cta">
+      <p>For the complete library of commercials, broadcast graphics and architectural visualisations, visit the full YouTube channel.</p>
+      <a class="btn primary" href="https://www.youtube.com/@ErangaJanaka/videos" target="_blank" rel="noopener">View full channel ↗</a>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="eyebrow">Career</div>
+    <h2 class="section-title display">Experience</h2>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="dates mono">01/2026 — Present</div>
+        <div>
+          <h3 class="display">3D Animator / VFX Artist</h3>
+          <div class="co">Abuissa Holding (Blue Salon) — Doha, Qatar</div>
+          <p>Producing 3D animation, VFX and motion graphics for marketing campaigns, with AI-generated video and image content used to speed up concept development.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="dates mono">09/2022 — 12/2025</div>
+        <div>
+          <h3 class="display">Operational Manager &amp; 3D Artist</h3>
+          <div class="co">Brill Creations — Doha, Qatar</div>
+          <p>Led creative operations and produced 3D commercials for Alfardan Jewellery, Almajed Jewelry, Al Maha &amp; Rawa Dairy, StarLink and Kahramaa, plus motion graphics for international university clients.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="dates mono">01/2020 — 12/2021</div>
+        <div>
+          <h3 class="display">3D Animator</h3>
+          <div class="co">Whiterock International — Doha, Qatar</div>
+          <p>Produced 3D visualisations and promotional videos, supporting architectural and interior visualisation projects.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="dates mono">2018 — 2020</div>
+        <div>
+          <h3 class="display">3D Animator (Broadcast)</h3>
+          <div class="co">Swarnavahini TV — Colombo, Sri Lanka</div>
+          <p>Delivered election graphics, AR virtual sets and broadcast visuals for live television.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="dates mono">2015 — 2018</div>
+        <div>
+          <h3 class="display">3D Animator / Interior Designer</h3>
+          <div class="co">Damro Group of Companies — Gampaha, Sri Lanka</div>
+          <p>Designed interior and exterior visualisations using 3ds Max and V-Ray, including the Marino Mall Beach Hotel &amp; Shopping Complex project.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="eyebrow">Toolkit</div>
+    <h2 class="section-title display">Skills &amp; software</h2>
+    <div class="skills-grid">
+      <div class="skill-block">
+        <h4>3D &amp; Animation</h4>
+        <div class="tags">
+          <span class="tag">3ds Max</span><span class="tag">Blender</span>
+          <span class="tag">V-Ray</span><span class="tag">Modeling</span>
+          <span class="tag">Motion Graphics</span><span class="tag">VFX</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <h4>AI Content Generation</h4>
+        <div class="tags">
+          <span class="tag">AI Video Generation</span><span class="tag">AI Image Generation</span>
+          <span class="tag">AI-Assisted Concepting</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <h4>Video Production</h4>
+        <div class="tags">
+          <span class="tag">After Effects</span><span class="tag">Premiere Pro</span>
+          <span class="tag">DaVinci Resolve</span><span class="tag">Video Editing</span>
+        </div>
+      </div>
+      <div class="skill-block">
+        <h4>Design &amp; Visualisation</h4>
+        <div class="tags">
+          <span class="tag">Architectural Design</span><span class="tag">Interior Design</span>
+          <span class="tag">Photoshop</span><span class="tag">Illustrator</span><span class="tag">Vizrt</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="eyebrow">Contact</div>
+    <h2 class="contact-title display">Let's work on the<br>next <span class="accent">frame</span> together.</h2>
+    <div class="contact-links">
+      <a class="btn primary" href="mailto:077erangajanaka@gmail.com">077erangajanaka@gmail.com</a>
+      <a class="btn ghost mono" href="tel:+97430460366">+974 3046 0366</a>
+      <a class="btn ghost mono" href="https://www.linkedin.com/in/eranga-janaka-a0909416a/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn ghost mono" href="https://www.youtube.com/@ErangaJanaka/videos" target="_blank" rel="noopener">YouTube ↗</a>
+    </div>
+    <div class="foot-bottom">
+      <span>Eranga Janaka — Doha, Qatar</span>
+      <span>© 2026. Built for 3D, VFX &amp; motion design.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
